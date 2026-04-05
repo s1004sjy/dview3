@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMA — Vol.1 No.1 · Spring 2026</title>
+<style>
+@font-face { font-family: 'PyeojinGothic'; src: url('fonts/PyeojinGothic-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'PyeojinGothic'; src: url('fonts/PyeojinGothic-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'PyeojinGothic'; src: url('fonts/PyeojinGothic-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'PyeojinGothic'; src: url('fonts/PyeojinGothic-Semibold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'PyeojinGothic'; src: url('fonts/PyeojinGothic-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'PyeojinGothic'; src: url('fonts/PyeojinGothic-Extrabold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'PyeojinGothic'; src: url('fonts/PyeojinGothic-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+</style>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #111110; --ink2: #3a3a38; --ink3: #767672; --ink4: #b0aea8;
+  --white: #fff; --bg: #fafaf8; --paper: #f5f3ef;
+  --rule: #d8d6d0; --rule2: #eae8e2;
+  --red: #c8102e; --red-bg: #fdf2f4;
+  --blue: #1a4a8a; --blue-bg: #e8f0fa;
+  --serif: 'PyeojinGothic', sans-serif;
+  --body: 'PyeojinGothic', sans-serif;
+  --mono: 'PyeojinGothic', sans-serif;
+}
+html { scroll-behavior: smooth; font-size: 19px; }
+body { font-family: var(--body); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.9; }
+
+/* NAV */
+#nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-bottom: 1px solid var(--rule); }
+.nav-top { max-width: 1080px; margin: 0 auto; padding: 0 36px; height: 46px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule2); }
+.nav-meta { font-family: var(--mono); font-size: .58rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink4); }
+.nav-links { display: flex; gap: 20px; }
+.nav-links a { font-family: var(--mono); font-size: .58rem; letter-spacing: .03em; text-transform: uppercase; color: var(--ink3); text-decoration: none; transition: color .15s; }
+.nav-links a:hover, .nav-links a.on { color: var(--red); }
+.nav-logo { max-width: 1080px; margin: 0 auto; padding: 13px 36px 11px; display: flex; align-items: baseline; gap: 14px; }
+.wm { font-family: var(--serif); font-size: 2.6rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1; }
+.wm-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-left: 2px; vertical-align: super; }
+.wm-sub { font-family: var(--mono); font-size: .56rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink3); line-height: 1.6; }
+
+/* COVER */
+#cover { background: var(--white); border-bottom: 3px double var(--ink); min-height: 86vh; }
+.cover-wrap { max-width: 1080px; margin: 0 auto; padding: 0 36px; display: flex; min-height: 86vh; }
+.cover-left { flex: 1; padding: 52px 52px 52px 0; border-right: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: space-between; }
+.cover-right { width: 260px; flex-shrink: 0; padding: 52px 0 52px 36px; }
+.kicker { font-family: var(--mono); font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.kicker::after { content: ''; flex: 1; height: 1px; background: var(--red); opacity: .2; }
+.cover-title { font-family: var(--serif); font-size: clamp(3rem, 6vw, 5.4rem); font-weight: 700; line-height: .93; letter-spacing: -0.01em; margin-bottom: 26px; }
+.cover-title em { font-style: italic; color: var(--red); }
+.cover-lead { font-size: 1.2rem; line-height: 1.9; color: var(--ink2); font-weight: 300; border-left: 3px solid var(--red); padding-left: 16px; margin-bottom: 36px; max-width: 460px; }
+.cover-toc { border-top: 1px solid var(--rule); padding-top: 20px; }
+.cover-toc-lbl { font-family: var(--mono); font-size: .54rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink4); margin-bottom: 10px; }
+.cover-toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.toc-link { font-family: var(--mono); font-size: .58rem; letter-spacing: .03em; color: var(--ink3); text-decoration: none; padding: 6px 0; border-bottom: 1px solid var(--rule2); display: flex; gap: 7px; transition: color .12s; }
+.toc-link:hover { color: var(--red); }
+.toc-num { color: var(--red); min-width: 18px; }
+.sb-unit { padding: 20px 0; border-bottom: 1px solid var(--rule2); }
+.sb-unit:last-child { border-bottom: none; }
+.sb-big { font-family: var(--serif); font-size: 4.4rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1; color: var(--rule); }
+.sb-num { font-family: var(--serif); font-size: 2.4rem; font-weight: 700; line-height: 1; }
+.sb-lbl { font-family: var(--mono); font-size: .52rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink3); margin-top: 3px; }
+.pq { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 18px 0; }
+.pq-t { font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.5; }
+.pq-a { font-family: var(--mono); font-size: .5rem; letter-spacing: .03em; text-transform: uppercase; color: var(--ink4); margin-top: 8px; }
+
+/* CHAPTER */
+.ch { background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 20px 36px; }
+.ch-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: baseline; gap: 14px; }
+.ch-n { font-family: var(--mono); font-size: .58rem; letter-spacing: .07em; color: var(--red); }
+.ch-line { flex: 1; height: 1px; background: var(--rule); margin-bottom: 3px; }
+.ch-en { font-family: var(--serif); font-size: 1.12rem; font-weight: 600; }
+.ch-kr { font-size: .78rem; color: var(--ink3); font-weight: 300; }
+
+/* SECTION */
+.sec { background: var(--white); border-bottom: 1px solid var(--rule); }
+.sec.alt { background: var(--paper); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 56px 36px; }
+.sec-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.sec-n { font-family: var(--mono); font-size: .58rem; letter-spacing: .06em; color: var(--red); }
+.sec-t { font-family: var(--serif); font-size: 1.9rem; font-weight: 700; letter-spacing: 0; line-height: 1; }
+.sec-s { font-size: 1rem; color: var(--ink3); font-weight: 300; }
+.dbl { border: none; border-top: 3px double var(--ink); margin: 7px 0 0; }
+
+/* GREETING */
+.two-col { display: grid; grid-template-columns: 1fr 220px; gap: 52px; margin-top: 32px; }
+.prose p { font-size: 1.08rem; line-height: 2.0; font-weight: 300; color: var(--ink2); margin-bottom: 14px; }
+.prose p:first-child::first-letter { font-family: var(--serif); font-size: 3.8em; font-weight: 700; line-height: .75; float: left; margin: 6px 8px 0 0; }
+.sig { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.sig-name { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
+.sig-role { font-family: var(--mono); font-size: .55rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin-top: 3px; }
+
+/* FACULTY TABLE — 간결 버전 */
+.ftable { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: .98rem; }
+.ftable thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.ftable th { font-family: var(--mono); font-size: .54rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink3); padding: 9px 12px 9px 0; text-align: left; font-weight: 400; }
+.ftable td { padding: 13px 12px 13px 0; vertical-align: top; border-bottom: 1px solid var(--rule2); color: var(--ink2); font-weight: 300; line-height: 1.6; }
+.ftable tr:hover td { background: var(--paper); }
+.ftable tr.hl td { background: #fff8f8; }
+.f-name { font-family: var(--serif); font-size: 1.08rem; font-weight: 600; color: var(--ink); }
+.f-name.star { color: var(--red); }
+.f-rank { font-family: var(--mono); font-size: .48rem; letter-spacing: .03em; text-transform: uppercase; color: var(--ink4); display: block; margin-bottom: 2px; }
+.f-lab-tag { display: inline-block; font-family: var(--mono); font-size: .48rem; letter-spacing: .08em; background: var(--blue-bg); color: var(--blue); padding: 2px 6px; margin-top: 3px; }
+.f-em { font-family: var(--mono); font-size: .58rem; color: var(--blue); display: block; margin-bottom: 2px; }
+.f-tel { font-family: var(--mono); font-size: .56rem; color: var(--ink3); }
+
+/* FEATURED LAB — 웹진형: 본문 전체 폭, 사이드바 없음 */
+.lab-article { padding: 48px 0; border-bottom: 1px solid var(--rule); }
+.lab-article:last-child { border-bottom: none; }
+.lab-eyebrow { font-family: var(--mono); font-size: .54rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink4); margin-bottom: 10px; }
+.lab-name { font-family: var(--serif); font-size: 2rem; font-weight: 700; letter-spacing: 0; line-height: 1.1; margin-bottom: 6px; }
+.lab-pi { font-family: var(--mono); font-size: .6rem; letter-spacing: .05em; color: var(--ink3); margin-bottom: 8px; }
+.lab-divider { height: 1px; background: var(--rule2); margin: 18px 0; }
+.lab-body { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.lab-text { font-size: 1.12rem; line-height: 1.95; font-weight: 300; color: var(--ink2); }
+.lab-text p { margin-bottom: 14px; }
+.lab-text p:last-child { margin-bottom: 0; }
+.lab-meta { border-left: 1px solid var(--rule2); padding-left: 32px; }
+.lab-meta-row { padding: 14px 0; border-bottom: 1px solid var(--rule2); }
+.lab-meta-row:first-child { padding-top: 0; }
+.lab-meta-row:last-child { border-bottom: none; }
+.lab-meta-lbl { font-family: var(--mono); font-size: .52rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink4); margin-bottom: 4px; }
+.lab-meta-val { font-size: .98rem; color: var(--ink2); font-weight: 300; line-height: 1.6; }
+.lab-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 18px; }
+.lab-tag { font-family: var(--mono); font-size: .5rem; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--rule); color: var(--ink3); }
+.lab-link { display: inline-block; font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--red); text-decoration: none; margin-top: 16px; }
+.lab-link:hover { text-decoration: underline; }
+
+/* STATS */
+#stats-dark { background: var(--ink); color: #fafaf8; }
+.stats-wrap { max-width: 1080px; margin: 0 auto; padding: 56px 36px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); margin: 28px 0; }
+.stat-col { padding: 28px 20px; border-right: 1px solid rgba(255,255,255,.12); }
+.stat-col:first-child { padding-left: 0; }
+.stat-col:last-child { border-right: none; }
+.stat-n { font-family: var(--serif); font-size: 3.2rem; font-weight: 800; line-height: 1; }
+.stat-l { font-family: var(--mono); font-size: .52rem; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-top: 6px; line-height: 1.6; }
+.grade-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.grade-l { font-family: var(--mono); font-size: .5rem; letter-spacing: .11em; text-transform: uppercase; color: rgba(255,255,255,.24); margin-bottom: 6px; }
+.grade-bar { height: 2px; background: rgba(255,255,255,.1); margin-bottom: 6px; }
+.grade-fill { height: 100%; background: var(--red); }
+.grade-n { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; }
+
+/* RESEARCH */
+.out-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 52px; margin-top: 32px; }
+.out-title { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; border-bottom: 2px solid var(--ink); padding-bottom: 9px; margin-bottom: 0; display: flex; justify-content: space-between; align-items: baseline; }
+.out-badge { font-family: var(--mono); font-size: .54rem; color: var(--red); }
+.paper-row { padding: 16px 0; border-bottom: 1px solid var(--rule2); }
+.paper-row:last-child { border-bottom: none; }
+.paper-jnl { font-family: var(--mono); font-size: .54rem; letter-spacing: .11em; text-transform: uppercase; color: var(--blue); margin-bottom: 3px; }
+.paper-title { font-size: 1rem; font-style: italic; line-height: 1.5; color: var(--ink); margin-bottom: 3px; }
+.paper-auth { font-family: var(--mono); font-size: .54rem; color: var(--ink3); }
+
+/* NEWS - 기본 2열, 언론 보도용 3열 variant */
+.news-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 32px; }
+.news-grid.col3 { grid-template-columns: 1fr 1fr 1fr; }
+.news-card { padding: 26px; border: 1px solid var(--rule); text-decoration: none; color: inherit; display: block; transition: background .15s; }
+.news-card:hover { background: var(--red-bg); }
+/* 2열 기본 */
+.news-grid:not(.col3) .news-card:nth-child(odd) { border-right: none; }
+.news-grid:not(.col3) .news-card:nth-child(-n+2) { border-bottom: none; }
+/* 3열 */
+.news-grid.col3 .news-card:nth-child(3n) { border-right: 1px solid var(--rule); }
+.news-grid.col3 .news-card:not(:nth-child(3n)) { border-right: none; }
+.news-grid.col3 .news-card:nth-child(-n+3) { border-bottom: none; }
+.news-outlet { font-family: var(--mono); font-size: .54rem; letter-spacing: .05em; text-transform: uppercase; color: var(--red); margin-bottom: 3px; }
+.news-date { font-family: var(--mono); font-size: .54rem; color: var(--ink4); margin-bottom: 12px; }
+.news-hl { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; line-height: 1.35; margin-bottom: 9px; }
+.news-sum { font-size: .96rem; line-height: 1.9; color: var(--ink3); font-weight: 300; }
+.news-more { font-family: var(--mono); font-size: .52rem; letter-spacing: .11em; text-transform: uppercase; color: var(--red); margin-top: 12px; display: block; }
+
+/* EVENTS */
+.ev-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; margin-top: 32px; }
+.ev-lbl { font-family: var(--mono); font-size: .58rem; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 16px; }
+.ev-lbl.past { color: var(--ink3); }
+.ev-lbl.future { color: var(--red); }
+.ev-row { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule2); }
+.ev-date { font-family: var(--mono); font-size: .58rem; color: var(--ink4); line-height: 1.6; }
+.ev-name { font-size: 1rem; font-weight: 500; line-height: 1.4; margin-bottom: 3px; }
+.ev-desc { font-size: 1rem; color: var(--ink3); font-weight: 300; line-height: 1.6; }
+.bdg { display: inline-block; font-family: var(--mono); font-size: .44rem; letter-spacing: .03em; text-transform: uppercase; padding: 2px 5px; border-radius: 2px; margin-left: 5px; vertical-align: middle; }
+.bdg.done { background: var(--paper); color: var(--ink3); }
+.bdg.plan { background: var(--red); color: #fff; }
+
+/* GRADUATES */
+.grad-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 32px; }
+.grad-card { padding: 26px; border: 1px solid var(--rule); position: relative; overflow: hidden; transition: background .15s; }
+.grad-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--red); }
+.grad-card:hover { background: var(--red-bg); }
+.grad-card:nth-child(odd) { border-right: none; }
+.grad-card:nth-child(-n+2) { border-bottom: none; }
+.grad-type { font-family: var(--mono); font-size: .52rem; letter-spacing: .11em; text-transform: uppercase; color: var(--red); margin-bottom: 2px; }
+.grad-sem { font-family: var(--mono); font-size: .52rem; color: var(--ink4); margin-bottom: 12px; }
+.grad-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin-bottom: 2px; }
+.grad-lab { font-family: var(--mono); font-size: .56rem; color: var(--ink3); margin-bottom: 13px; }
+.grad-tl { font-family: var(--mono); font-size: .5rem; letter-spacing: .11em; text-transform: uppercase; color: var(--ink4); margin-bottom: 4px; }
+.grad-thesis { font-family: var(--serif); font-style: italic; font-size: 1rem; line-height: 1.55; color: var(--ink2); margin-bottom: 12px; }
+.grad-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.grad-tag { font-family: var(--mono); font-size: .5rem; padding: 2px 7px; background: var(--paper); color: var(--ink3); }
+
+/* CONTACT */
+.ct-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; margin-top: 32px; }
+.ct-block { margin-bottom: 20px; }
+.ct-lbl { font-family: var(--mono); font-size: .54rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink4); border-bottom: 1px solid var(--rule2); padding-bottom: 3px; margin-bottom: 5px; }
+.ct-val { font-size: 1rem; line-height: 1.9; font-weight: 300; color: var(--ink2); }
+.ct-val a { color: var(--blue); text-decoration: none; }
+.map-box { background: var(--paper); border: 1px solid var(--rule); aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.map-lbl { font-family: var(--mono); font-size: .54rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink4); }
+.map-addr { font-size: 1rem; color: var(--ink3); text-align: center; line-height: 1.8; font-weight: 300; }
+
+/* FOOTER */
+#footer { background: var(--ink); color: #fafaf8; padding: 60px 36px; }
+.ft-wrap { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; }
+.ft-logo { font-family: var(--serif); font-size: 2.8rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1; }
+.ft-sub { font-family: var(--mono); font-size: .52rem; letter-spacing: .11em; text-transform: uppercase; color: rgba(255,255,255,.26); margin-top: 7px; line-height: 1.7; }
+.ft-col-t { font-family: var(--mono); font-size: .52rem; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.25); margin-bottom: 9px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.ft-txt { font-size: .94rem; line-height: 1.9; color: rgba(255,255,255,.38); font-weight: 300; }
+.ft-btm { max-width: 1080px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); display: flex; justify-content: space-between; }
+.ft-copy { font-family: var(--mono); font-size: .5rem; letter-spacing: .07em; color: rgba(255,255,255,.16); }
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+  .cover-wrap { flex-direction: column; }
+  .cover-left { border-right: none; padding-right: 0; }
+  .cover-right { display: none; }
+  .two-col, .lab-body, .out-cols, .news-grid, .news-grid.col3, .ev-cols, .grad-grid, .ct-cols, .ft-wrap { grid-template-columns: 1fr; }
+  .lab-meta { border-left: none; border-top: 1px solid var(--rule2); padding-left: 0; padding-top: 20px; }
+  .stats-grid, .grade-grid { grid-template-columns: 1fr 1fr; }
+  .stat-col { border-right: none; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .news-card:nth-child(odd) { border-right: 1px solid var(--rule); }
+  .grad-card:nth-child(odd) { border-right: 1px solid var(--rule); }
+  .wrap, .nav-top, .nav-logo, .ch, .stats-wrap, #footer { padding-left: 20px; padding-right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="nav">
+  <div class="nav-top">
+    <span class="nav-meta">Vol.1 No.1 · Spring 2026 · 창간호</span>
+    <nav class="nav-links">
+      <a href="#greeting">인사말</a>
+      <a href="#professors">교수진</a>
+      <a href="#featured-lab">연구실</a>
+      <a href="#stats">현황</a>
+      <a href="#research">연구실적</a>
+      <a href="#news">언론</a>
+      <a href="#events">행사</a>
+      <a href="#graduates">졸업</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </div>
+  <div class="nav-logo">
+    <div class="wm">LUMA<span class="wm-dot"></span></div>
+    <div class="wm-sub">Journal of Advanced Display Engineering<br>성균관대학교 첨단디스플레이공학과</div>
+  </div>
+</header>
+
+<!-- COVER -->
+<section id="cover">
+  <div class="cover-wrap">
+    <div class="cover-left">
+      <div>
+        <div class="kicker">창간호 · Spring 2026 · Sungkyunkwan University</div>
+        <h1 class="cover-title">빛을<br>설계하는<br><em>사람들</em></h1>
+        <p class="cover-lead">첨단디스플레이공학과의 연구, 사람, 성과를 담는 계간 학술지 <em>LUMA</em>가 창간됩니다. Luminance — 빛의 밝기를 뜻하는 이름처럼, 디스플레이 공학의 본질이자 우리가 추구하는 지식의 방향입니다.</p>
+      </div>
+      <div class="cover-toc">
+        <div class="cover-toc-lbl">이번 호 수록</div>
+        <div class="cover-toc-grid">
+          <a class="toc-link" href="#greeting"><span class="toc-num">01</span>학과장 인사말</a>
+          <a class="toc-link" href="#professors"><span class="toc-num">03</span>학과 교수 소개</a>
+          <a class="toc-link" href="#dean"><span class="toc-num">02</span>학장님 축사</a>
+          <a class="toc-link" href="#featured-lab"><span class="toc-num">04</span>주목할 연구실</a>
+          <a class="toc-link" href="#stats"><span class="toc-num">05</span>학과 현황</a>
+          <a class="toc-link" href="#research"><span class="toc-num">06</span>1분기 연구실적</a>
+          <a class="toc-link" href="#news"><span class="toc-num">07</span>언론 보도</a>
+          <a class="toc-link" href="#events"><span class="toc-num">08</span>학과 행사</a>
+          <a class="toc-link" href="#graduates"><span class="toc-num">09</span>졸업예정자</a>
+          <a class="toc-link" href="#contact"><span class="toc-num">10</span>연락처</a>
+        </div>
+      </div>
+    </div>
+    <div class="cover-right">
+      <div class="sb-unit">
+        <div style="font-family:var(--mono);font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:6px;">창간호</div>
+        <div class="sb-big">01</div>
+        <div class="sb-lbl">Vol.1 · No.1 · 2026</div>
+      </div>
+      <div class="sb-unit">
+        <div class="sb-lbl" style="color:var(--red);margin-bottom:10px;">학과 규모</div>
+        <div class="sb-num">127</div><div class="sb-lbl">재학생 수</div>
+        <div style="margin-top:14px;"><div class="sb-num" style="font-size:1.9rem;">24</div><div class="sb-lbl">참여 교수진</div></div>
+        <div style="margin-top:14px;"><div class="sb-num" style="font-size:1.9rem;">45</div><div class="sb-lbl">연간 모집 정원</div></div>
+      </div>
+      <div class="sb-unit">
+        <div class="pq">
+          <div class="pq-t">"빛을 설계하는 일은 곧 미래를 설계하는 일입니다."</div>
+          <div class="pq-a">학과장 인사말 중에서</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 학과장 인사말 -->
+<div class="ch" id="greeting"><div class="ch-inner"><span class="ch-n">01</span><span class="ch-en">From the Chair</span><span class="ch-line"></span><span class="ch-kr">학과장 인사말</span></div></div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-row"><span class="sec-n">— 01</span><span class="sec-t">학과장 인사말</span></div>
+    <hr class="dbl">
+    <div class="two-col" style="margin-top:32px;">
+      <div class="prose">
+        <p>첨단디스플레이공학과 계간지 <em>LUMA</em>의 창간을 진심으로 환영합니다. LUMA — 빛의 밝기를 뜻하는 이 이름처럼, 우리 학과의 연구와 사람들이 세상을 환히 비추는 빛이 되길 바라는 마음을 담았습니다.</p>
+        <p>디스플레이 산업은 단순히 화면을 만드는 기술을 넘어, 인간이 세계를 인식하는 방식 자체를 설계하는 영역으로 진화하고 있습니다. OLED, 폴더블, 차량용 디스플레이, XR 기기에 이르기까지, 우리 학과의 연구는 이 모든 영역의 최전선에 있습니다.</p>
+        <p>이 계간지를 통해 우리의 연구 성과와 구성원들의 이야기가 학계와 산업계, 그리고 미래의 연구자들에게 닿기를 바랍니다.</p>
+        <div class="sig">
+          <div class="sig-name">송장근 교수</div>
+          <div class="sig-role">첨단디스플레이공학과 학과장 · 디스플레이특성화대학원 사업단장</div>
+        </div>
+      </div>
+      <div>
+        <div class="pq">
+          <div class="pq-t">"Luminance — 빛의 밝기. 디스플레이 공학의 본질이자, 우리가 추구하는 지식의 방향."</div>
+          <div class="pq-a">LUMA 창간사 중에서</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 학장님 축사 -->
+<div class="ch" id="dean"><div class="ch-inner"><span class="ch-n">02</span><span class="ch-en">Dean's Congratulations</span><span class="ch-line"></span><span class="ch-kr">학장님 축사</span></div></div>
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-row"><span class="sec-n">— 02</span><span class="sec-t">학장님 축사</span></div>
+    <hr class="dbl">
+    <div class="two-col" style="margin-top:32px;">
+      <div class="prose">
+        <p>정보통신대학을 대표하여 <em>LUMA</em> 창간을 진심으로 축하드립니다. 첨단디스플레이공학과가 연구 성과를 체계적으로 기록하고 공유하는 계간지를 발간하게 된 것은, 학과의 성숙함을 보여주는 뜻깊은 일입니다.</p>
+        <p>우리 대학은 정부로부터 150억 원 규모의 디스플레이 특성화대학원 사업을 수주하여, 국내 최고 수준의 디스플레이 분야 인재를 양성하는 책무를 맡고 있습니다. LUMA가 그 여정의 기록이자, 국내외 연구자들과 소통하는 학술 플랫폼이 되길 기대합니다.</p>
+        <div class="sig">
+          <div class="sig-name">학장 교수</div>
+          <div class="sig-role">성균관대학교 정보통신대학 학장</div>
+        </div>
+      </div>
+      <div>
+        <div class="pq">
+          <div class="pq-t">"국내 최고 수준의 디스플레이 인재 양성 여정을 LUMA와 함께합니다."</div>
+          <div class="pq-a">정보통신대학 학장</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 교수 소개 -->
+<div class="ch" id="professors"><div class="ch-inner"><span class="ch-n">03</span><span class="ch-en">Faculty Directory</span><span class="ch-line"></span><span class="ch-kr">학과 교수 소개</span></div></div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-row"><span class="sec-n">— 03</span><span class="sec-t">참여교수</span><span class="sec-s">전체 24인 · <a href="https://ded.skku.edu/ded/faculty.do" target="_blank" style="color:var(--blue);text-decoration:none;">ded.skku.edu ↗</a></span></div>
+    <hr class="dbl">
+    <table class="ftable">
+      <thead>
+        <tr>
+          <th style="width:120px;">성명</th>
+          <th style="width:160px;">연구실</th>
+          <th>연구 분야</th>
+          <th style="width:155px;">연락처</th>
+          <th style="width:70px;">바로가기</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">송장근</div></td><td><span class="f-lab-tag">디스플레이 소자 및 재료 연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">LCD·OLED 소자, Liquid Crystals, 이미지 처리·색채과학</td><td><span class="f-em">jk.song@skku.edu</span><span class="f-tel">031-299-4599 / 21동 21217호</span></td><td><a href="https://sites.google.com/view/imclatskku/home" target="_blank" class="f-btn lab">Lab ↗</a></td></tr>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">김명길</div></td><td><span class="f-lab-tag">무기재료화학연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">산화물 반도체, p형 반도체, 신축성 전자소재, EUV 포토레지스트</td><td><span class="f-em">myunggil@skku.edu</span><span class="f-tel">031-290-7392 / 25동 25137호</span></td><td>—</td></tr>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">김용상</div></td><td>—</td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">Oxide TFT 설계, OLED 열화 분석, 유기 TFT, 전기화학 센서</td><td><span class="f-em">yongsang@skku.edu</span><span class="f-tel">031-299-4323 / 23동 23208호</span></td><td>—</td></tr>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">김한기</div></td><td><span class="f-lab-tag">정보재료소자연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">투명 전극 소재, 유연 디스플레이·태양전지</td><td><span class="f-em">hankikim@skku.edu</span><span class="f-tel">031-290-7391 / 25동 25131호</span></td><td><a href="https://sites.google.com/view/mnfl-skku/home" target="_blank" class="f-btn lab">Lab ↗</a></td></tr>
+        <tr><td><span class="f-rank">부교수</span><div class="f-name">배완기</div></td><td><span class="f-lab-tag">양자나노소재 및 소자 연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">반도체 나노입자(양자점) 합성·광물리분석, 디스플레이 소재·소자</td><td><span class="f-em">wkbae@skku.edu</span><span class="f-tel">83동 83210호</span></td><td><a href="https://sites.google.com/view/qndl" target="_blank" class="f-btn lab">Lab ↗</a></td></tr>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">변도영</div></td><td>—</td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">전기장·자기장 유체제어, 마이크로/나노유체, 인쇄전자</td><td><span class="f-em">dybyun@skku.edu</span><span class="f-tel">031-299-4846 / 21동 21335호</span></td><td>—</td></tr>
+        <tr><td><span class="f-rank">부교수</span><div class="f-name">원상민</div></td><td><span class="f-lab-tag">유연전자시스템 연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">Flexible/Stretchable electronics, AI-aided data processing</td><td><span class="f-em">sangminwon@skku.edu</span><span class="f-tel">031-299-4320</span></td><td><a href="https://www.skkuwongroup.online/" target="_blank" class="f-btn lab">Lab ↗</a></td></tr>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">이보람</div></td><td><span class="f-lab-tag">유무기 하이브리드 광전자 소재 및 소자 연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">하이브리드 광전자 소재·소자, 차세대 디스플레이·태양전지</td><td><span class="f-em">brlee@skku.edu</span><span class="f-tel">031-290-7416 / 25동 25125호</span></td><td><a href="https://sites.google.com/view/home-brlee" target="_blank" class="f-btn lab">Lab ↗</a></td></tr>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">이준신</div></td><td>—</td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">탠덤태양전지(페로브스카이트·III-V·실리콘), high-k 박막</td><td><span class="f-em">junsin@skku.edu</span><span class="f-tel">031-290-7139</span></td><td><a href="http://joy.skku.ac.kr/" target="_blank" class="f-btn home">홈 ↗</a></td></tr>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">이준엽</div></td><td><span class="f-lab-tag">유기전자재료연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">전자소재·나노공학, 고효율 장수명 청색 발광 소자</td><td><span class="f-em">leej17@skku.edu</span><span class="f-tel">031-299-4716 / 25동 25431호</span></td><td><a href="https://www.ondl-skku.com/" target="_blank" class="f-btn lab">Lab ↗</a></td></tr>
+        <tr><td><span class="f-rank">부교수</span><div class="f-name">임재훈</div></td><td><span class="f-lab-tag">광전자나노소재및소자연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">양자점·반도체 나노소재 합성, 표면 화학, 광전자소자</td><td><span class="f-em">j.lim@skku.edu</span><span class="f-tel">031-299-6273</span></td><td>—</td></tr>
+        <tr class="hl"><td><span class="f-rank">부교수</span><div class="f-name star">전일용 ★</div></td><td><span class="f-lab-tag">인공지능 및 데이터과학 연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">인공지능, 컴퓨터비전, 자율주행</td><td><span class="f-em">iychun@skku.edu</span><span class="f-tel">031-290-7108 / 21동 21229호</span></td><td><a href="https://www.midasl.ch/" target="_blank" class="f-btn lab">Lab ↗</a></td></tr>
+        <tr><td><span class="f-rank">부교수</span><div class="f-name">전종욱</div></td><td><span class="f-lab-tag">차세대 반도체 소자 연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">Semiconductor CAD, Device Simulation, Circuit Modeling</td><td><span class="f-em">voix0707@skku.edu</span><span class="f-tel">21동 21207호</span></td><td><a href="https://sites.google.com/view/skku-drl/home" target="_blank" class="f-btn lab">Lab ↗</a></td></tr>
+        <tr><td><span class="f-rank">부교수</span><div class="f-name">정소희</div></td><td><span class="f-lab-tag">CNRL</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">콜로이드 반도체 나노결정 표면 화학, 광전자소자</td><td><span class="f-em">s.jeong@skku.edu</span><span class="f-tel">031-299-4058 / N센터 86578호</span></td><td>—</td></tr>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">조규진</div></td><td><span class="f-lab-tag">R2R 인쇄 유연컴퓨터 연구센터</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">R2R 인쇄, 유연 바이오전자 소자, 신경모방 컨트롤러</td><td><span class="f-em">gcho1004@skku.edu</span><span class="f-tel">031-299-4793 / N센터 86809호</span></td><td><a href="https://sites.google.com/view/lamp4ppm" target="_blank" class="f-btn lab">Lab ↗</a></td></tr>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">조성민</div></td><td>—</td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">유연 OLED, 원자층증착공정, 투명전극</td><td><span class="f-em">sungmcho@skku.edu</span><span class="f-tel">031-290-7251 / 26동 26403호</span></td><td>—</td></tr>
+        <tr><td><span class="f-rank">부교수</span><div class="f-name">최재혁</div></td><td>—</td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">CMOS sensors (이미지·3D·바이오), Analog &amp; mixed-signal IC</td><td><span class="f-em">choix215@skku.edu</span><span class="f-tel">031-299-4394 / 반도체관 400318호</span></td><td>—</td></tr>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">고두현</div></td><td>—</td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">Plasmonics, up/down-conversion 소재, 딥러닝 응용</td><td><span class="f-em">dhko@skku.edu</span><span class="f-tel">031-290-5938 / 화학관 330429호</span></td><td>—</td></tr>
+        <tr class="hl"><td><span class="f-rank">부교수</span><div class="f-name star">김세정 ★</div></td><td><span class="f-lab-tag">나노및양자광학연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">2차원물질 나노광학, 양자광원·양자소자, 광뉴럴네트워크</td><td><span class="f-em">sejeongk@skku.edu</span><span class="f-tel">031-290-7699 / N센터 86381호</span></td><td>—</td></tr>
+        <tr><td><span class="f-rank">조교수</span><div class="f-name">유현승</div></td><td><span class="f-lab-tag">전산 시각 시스템 연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">3D Display, Neural Graphics, XR</td><td><span class="f-em">hys.yu@skku.edu</span><span class="f-tel">031-290-7147 / 23동 23212호</span></td><td>—</td></tr>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">조형균</div></td><td><span class="f-lab-tag">지능형반도체소재연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">반도체 신 메모리, 투명/플렉시블 TFT 구동 소자</td><td><span class="f-em">chohk@skku.edu</span><span class="f-tel">031-290-7364 / 25동 25127호</span></td><td>—</td></tr>
+        <tr><td><span class="f-rank">부교수</span><div class="f-name">최민재</div></td><td><span class="f-lab-tag">양자점 에너지 및 반도체 소자 연구실</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">양자점 소재, 적외선·이미지 센서, 발광 소재</td><td><span class="f-em">minjae.choi@skku.edu</span><span class="f-tel">031-290-7355 / 25동 25141호</span></td><td>—</td></tr>
+        <tr><td><span class="f-rank">조교수</span><div class="f-name">최창순</div></td><td>—</td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">광전자소자, 인-센서 컴퓨팅, 유연전자소자</td><td><span class="f-em">cschoi91@skku.edu</span><span class="f-tel">031-290-7694 / 23동 23218호</span></td><td>—</td></tr>
+        <tr><td><span class="f-rank">교수</span><div class="f-name">홍영준</div></td><td><span class="f-lab-tag">YJHong Research Group</span></td><td style="font-size:.84rem;font-style:italic;color:var(--ink3);">반도체 에피택시, 마이크로LED 디스플레이, 전력반도체</td><td><span class="f-em">yjhong78@skku.edu</span><span class="f-tel">031-299-4192 / 83동 83212호</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p style="font-family:var(--mono);font-size:.52rem;color:var(--ink4);margin-top:12px;">★ 이번 호 주목할 연구실 수록</p>
+  </div>
+</section>
+
+<!-- 04 주목할 연구실 -->
+<div class="ch" id="featured-lab"><div class="ch-inner"><span class="ch-n">04</span><span class="ch-en">Featured Laboratories</span><span class="ch-line"></span><span class="ch-kr">이번 호 주목할 연구실</span></div></div>
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-row"><span class="sec-n">— 04</span><span class="sec-t">Featured Labs</span><span class="sec-s">Vol.1 특집 · 2개 연구실</span></div>
+    <hr class="dbl">
+
+    <!-- 김세정 -->
+    <div class="lab-article">
+      <div class="lab-eyebrow">Lab 01 · Nanophotonics · Quantum Optics</div>
+      <div class="lab-name">나노및양자광학연구실</div>
+      <div class="lab-pi">김세정 부교수 · sejeongk@skku.edu · 031-290-7699 · N센터 3층 86381호</div>
+      <div class="lab-divider"></div>
+      <div class="lab-body">
+        <div class="lab-text">
+          <p>나노및양자광학연구실은 빛과 물질의 상호작용을 나노 스케일에서 탐구한다. 그래핀, 전이금속 이칼코게나이드(TMD) 등 2차원 물질의 나노광학적 특성을 규명하고, 이를 기반으로 단일 광자 방출이 가능한 양자광원 및 양자소자를 개발하는 것이 핵심 목표다.</p>
+          <p>광뉴럴네트워크 분야에서는 광학 소자를 활용한 뉴럴 네트워크 구현을 연구하여, 차세대 AI 하드웨어 가속기의 가능성을 탐색하고 있다. 카이럴(Chiral) 광소자 연구를 통해 빛의 편광과 각운동량을 제어하는 새로운 광학 플랫폼을 개발하고 있으며, 이는 AR/VR 광학계 혁신과 직결된다.</p>
+          <div class="lab-tags">
+            <span class="lab-tag">2D Materials</span>
+            <span class="lab-tag">Nanophotonics</span>
+            <span class="lab-tag">Quantum Optics</span>
+            <span class="lab-tag">Optical Neural Network</span>
+            <span class="lab-tag">Chiral Photonics</span>
+          </div>
+        </div>
+        <div class="lab-meta">
+          <div class="lab-meta-row">
+            <div class="lab-meta-lbl">연구 분야</div>
+            <div class="lab-meta-val">2차원물질 나노광학<br>양자광원 및 양자소자<br>광뉴럴네트워크<br>카이럴 광소자</div>
+          </div>
+          <div class="lab-meta-row">
+            <div class="lab-meta-lbl">연락처</div>
+            <div class="lab-meta-val" style="font-family:var(--mono);font-size:.82rem;">sejeongk@skku.edu</div>
+          </div>
+          <div class="lab-meta-row">
+            <div class="lab-meta-lbl">위치</div>
+            <div class="lab-meta-val">자연과학캠퍼스<br>N센터 3층 86381호</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 전일용 -->
+    <div class="lab-article">
+      <div class="lab-eyebrow">Lab 02 · Artificial Intelligence · Computer Vision</div>
+      <div class="lab-name">인공지능 및 데이터과학 연구실 <span style="font-family:var(--mono);font-size:.45em;color:var(--ink3);letter-spacing:.06em;">MIDAS Lab</span></div>
+      <div class="lab-pi">전일용 부교수 · iychun@skku.edu · 031-290-7108 · 제1공학관 21동 2층 21229호</div>
+      <div class="lab-divider"></div>
+      <div class="lab-body">
+        <div class="lab-text">
+          <p>MIDAS Lab(인공지능 및 데이터과학 연구실)은 인공지능과 컴퓨터비전 기술을 디스플레이 공학에 접목하는 융합 연구를 수행한다. 딥러닝 기반 이미지·영상 인식, 객체 탐지, 의미론적 분할 등 핵심 컴퓨터비전 기술을 연구하며, 디스플레이 화질 향상·콘텐츠 인식·사용자 인터페이스 지능화에 응용한다.</p>
+          <p>자율주행 분야에서는 카메라·라이다·레이더 센서 융합 기반의 환경 인식 알고리즘을 연구하며, 이는 차량용 디스플레이 및 HUD 시스템과 긴밀히 연결된다. 디스플레이 공학과 AI의 교차점에서 새로운 연구 영역을 개척하는 그룹이다.</p>
+          <div class="lab-tags">
+            <span class="lab-tag">Artificial Intelligence</span>
+            <span class="lab-tag">Computer Vision</span>
+            <span class="lab-tag">Autonomous Driving</span>
+            <span class="lab-tag">Deep Learning</span>
+            <span class="lab-tag">Display AI</span>
+          </div>
+          <a class="lab-link" href="https://www.midasl.ch/" target="_blank">midasl.ch ↗</a>
+        </div>
+        <div class="lab-meta">
+          <div class="lab-meta-row">
+            <div class="lab-meta-lbl">연구 분야</div>
+            <div class="lab-meta-val">인공지능 · 딥러닝<br>컴퓨터비전<br>자율주행 응용<br>디스플레이 AI</div>
+          </div>
+          <div class="lab-meta-row">
+            <div class="lab-meta-lbl">연락처</div>
+            <div class="lab-meta-val" style="font-family:var(--mono);font-size:.82rem;">iychun@skku.edu</div>
+          </div>
+          <div class="lab-meta-row">
+            <div class="lab-meta-lbl">위치</div>
+            <div class="lab-meta-val">제1공학관 21동<br>2층 21229호</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 학과 현황 -->
+<div class="ch" id="stats"><div class="ch-inner"><span class="ch-n">05</span><span class="ch-en">Statistics</span><span class="ch-line"></span><span class="ch-kr">학과 현황</span></div></div>
+
+<!-- 주요 지표 다크 밴드 -->
+<section id="stats-dark">
+  <div class="stats-wrap">
+    <div style="font-family:var(--mono);font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.24);">— 05 · 2026학년도 1학기 기준</div>
+    <div style="font-family:var(--serif);font-size:1.7rem;font-weight:700;margin-top:5px;">학과 현황</div>
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);">
+      <div class="stat-col"><div class="stat-n">25</div><div class="stat-l">산학프로젝트<br>수행 건수</div></div>
+      <div class="stat-col"><div class="stat-n">21</div><div class="stat-l">전임교원<br>전문가 교수진</div></div>
+      <div class="stat-col"><div class="stat-n">262</div><div class="stat-l">연구 장비<br>보유 수</div></div>
+      <div class="stat-col"><div class="stat-n">95.1</div><div class="stat-l">교육 만족도<br>평균 점수</div></div>
+    </div>
+    <div style="font-family:var(--mono);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px;">연구 인프라 현황</div>
+    <div class="grade-grid">
+      <div><div class="grade-l">연구 공간</div><div class="grade-bar"><div class="grade-fill" style="width:100%"></div></div><div class="grade-n">727평</div></div>
+      <div><div class="grade-l">학생 만족도</div><div class="grade-bar"><div class="grade-fill" style="width:94.7%"></div></div><div class="grade-n">94.7점</div></div>
+      <div><div class="grade-l">기업 만족도</div><div class="grade-bar"><div class="grade-fill" style="width:95.4%"></div></div><div class="grade-n">95.4점</div></div>
+      <div><div class="grade-l">신규 교과목</div><div class="grade-bar"><div class="grade-fill" style="width:100%"></div></div><div class="grade-n">12개</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 산학협력 & 특허 화이트 섹션 -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-row"><span class="sec-n">— 05-1</span><span class="sec-t">산학협력 · 수상 · 특허</span></div>
+    <hr class="dbl">
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:52px;margin-top:36px;">
+
+      <!-- 산학협력 & 수상 -->
+      <div>
+        <div style="font-family:var(--serif);font-size:1.05rem;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:0;">산학 협력 및 수상 실적</div>
+
+        <div class="paper-row">
+          <div class="paper-jnl">산학 프로젝트 · 25건</div>
+          <div class="paper-title" style="font-style:normal;font-weight:500;">삼성디스플레이, LG디스플레이, 동진쎄미켐 등 참여</div>
+          <div class="paper-auth">청색 양자점 소재 개발, LTPS TFT 신뢰성 해석 등 수행 중</div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-jnl">산학프로젝트 챌린지 · 2025.12</div>
+          <div class="paper-title" style="font-style:normal;font-weight:500;">최우수상 · 우수상 동시 수상</div>
+          <div class="paper-auth">최우수상: 마이크로 디스플레이용 유기수직 배향 LCoS 연구<br>우수상: Micro-LED 패널 회로 개발 연구</div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-jnl">IDW'25 Best Student Paper Award</div>
+          <div class="paper-title" style="font-style:normal;font-weight:500;">심예진 학생 외 — 국제 학회 우수 논문상 수상</div>
+          <div class="paper-auth">RF 스퍼터링을 이용한 고성능 박막 트랜지스터 연구</div>
+        </div>
+
+        <div class="paper-row" style="border-bottom:none;">
+          <div class="paper-jnl">교과목 혁신 · 총 12개</div>
+          <div class="paper-title" style="font-style:normal;font-weight:500;">신규 7개 · 개선 5개 운영 중</div>
+          <div class="paper-auth">산업계 수요를 반영한 실전형 커리큘럼 구성</div>
+        </div>
+      </div>
+
+      <!-- 특허 현황 -->
+      <div>
+        <div style="font-family:var(--serif);font-size:1.05rem;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:0;">지식재산권(특허) 현황</div>
+
+        <div class="paper-row">
+          <div class="paper-jnl" style="color:var(--red);">미국 특허 등록</div>
+          <div class="paper-title" style="font-style:normal;">Liquid Crystal Display Device</div>
+          <div class="paper-auth">등록일: 2023.10</div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-jnl" style="color:var(--red);">미국 특허 등록</div>
+          <div class="paper-title" style="font-style:normal;">Wavelength Tunable Liquid Crystal Etalon Filter</div>
+          <div class="paper-auth">등록일: 2023.08</div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-jnl" style="color:var(--red);">미국 특허 등록</div>
+          <div class="paper-title" style="font-style:normal;">Liquid Crystal Display and Panel Therefor</div>
+          <div class="paper-auth">등록일: 2023.05</div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-jnl">국내 특허 출원 · 2025</div>
+          <div class="paper-title" style="font-style:normal;">김명길 교수 — 디스플레이 관련 기술</div>
+          <div class="paper-auth">출원: 2025.02</div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-jnl">국내 특허 출원 · 2025</div>
+          <div class="paper-title" style="font-style:normal;">이준신 교수팀 — 차세대 소자 관련 기술</div>
+          <div class="paper-auth">출원: 2025.03</div>
+        </div>
+
+        <div class="paper-row" style="border-bottom:none;">
+          <div class="paper-jnl">국내 특허 출원 · 2025</div>
+          <div class="paper-title" style="font-style:normal;">염근영 교수팀 — LOW GWP 대체 가스를 이용한 LTPS 식각 방법</div>
+          <div class="paper-auth">출원 진행 중</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 06 연구실적 -->
+<div class="ch" id="research"><div class="ch-inner"><span class="ch-n">06</span><span class="ch-en">Research Output</span><span class="ch-line"></span><span class="ch-kr">주요 연구실적</span></div></div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-row"><span class="sec-n">— 06</span><span class="sec-t">주요 연구실적</span><span class="sec-s">2025~2026 · 논문 · 연구 성과</span></div>
+    <hr class="dbl">
+    <div class="out-cols" style="margin-top:36px;">
+
+      <!-- 좌: 주요 연구 성과 -->
+      <div>
+        <div class="out-title">주요 연구 성과 <span class="out-badge">4건</span></div>
+
+        <div class="paper-row">
+          <div class="paper-jnl">2026.03 · 김한기·이보람 교수팀</div>
+          <div class="paper-title">희귀금속 '인듐' 없는 차세대 투명 전극 기술 개발</div>
+          <div class="paper-auth">질소 도핑 산화주석(NTO) 전극 개발로 소자 수명 2배 이상 향상, 페로브스카이트 LED 상용화 가속</div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-jnl">2025.03 · 송장근 교수 연구팀</div>
+          <div class="paper-title">양방향 다른 정보 표시가 가능한 투명 OLED 소자 개발</div>
+          <div class="paper-auth">투명 OLED 양면에 서로 다른 정보를 독립 표시하는 기술 구현, 주요 언론 보도</div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-jnl">2025.10 · 이내응·김명길 교수팀</div>
+          <div class="paper-title">압전 성능 3배 이상 높인 신소재 개발</div>
+          <div class="paper-auth">황화물 에어로겔 기반 고성능 압전 센서 소재 세계 최초 개발, 차세대 스트레처블 소자 적용 가능</div>
+        </div>
+
+        <div class="paper-row" style="border-bottom:none;">
+          <div class="paper-jnl">2025.09 · 이보람 교수</div>
+          <div class="paper-title">페로브스카이트 색 변환 가이드라인 제시</div>
+          <div class="paper-auth">차세대 디스플레이 상용화를 위한 페로브스카이트 핵심 기술 연구 성과 발표</div>
+        </div>
+      </div>
+
+      <!-- 우: 학술지 게재 성과 -->
+      <div>
+        <div class="out-title">학술지 게재 성과 <span class="out-badge">총 28건</span></div>
+
+        <div class="paper-row">
+          <div class="paper-jnl" style="color:var(--blue);">Nature Electronics <span style="background:var(--blue-bg);color:var(--blue);font-family:var(--mono);font-size:.48rem;padding:1px 5px;margin-left:4px;">IF 최상위</span></div>
+          <div class="paper-title">게재 성과</div>
+          <div class="paper-auth">2025 수록</div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-jnl" style="color:var(--blue);">Small</div>
+          <div class="paper-title">게재 성과</div>
+          <div class="paper-auth">2024, 2025 수록</div>
+        </div>
+
+        <div class="paper-row">
+          <div class="paper-jnl" style="color:var(--blue);">Scientific Reports</div>
+          <div class="paper-title">게재 성과</div>
+          <div class="paper-auth">2025 수록</div>
+        </div>
+
+        <div class="paper-row" style="border-bottom:none;background:var(--paper);padding:18px 16px;margin-top:4px;">
+          <div style="font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px;">총계</div>
+          <div style="font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1;color:var(--ink);">28<span style="font-size:.9rem;font-weight:400;color:var(--ink3);margin-left:4px;">건</span></div>
+          <div style="font-family:var(--mono);font-size:.54rem;color:var(--ink3);margin-top:4px;">SCIE급 학술지 게재</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 07 언론 -->
+<div class="ch" id="news"><div class="ch-inner"><span class="ch-n">07</span><span class="ch-en">In the News</span><span class="ch-line"></span><span class="ch-kr">언론 보도</span></div></div>
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-row"><span class="sec-n">— 07</span><span class="sec-t">언론 보도</span><span class="sec-s">2025~2026 주요 연구 성과</span></div>
+    <hr class="dbl">
+    <div class="news-grid col3" style="margin-top:32px;">
+
+      <a class="news-card" href="https://www.cnbnews.com/news/article.html?no=777025" target="_blank" style="border-right:1px solid var(--rule);border-bottom:none;">
+        <div class="news-outlet">CNB뉴스</div>
+        <div class="news-date">2026.02 · 배완기·임재훈 교수팀</div>
+        <div class="news-hl">양자점 손상 없는 초정밀 패터닝 기술 개발</div>
+        <div class="news-sum">포토레지스트 없이 양자점을 정밀하게 배열하는 비파괴형 기술을 개발하여 AR/VR용 마이크로디스플레이 상용화의 돌파구를 마련했습니다.</div>
+        <span class="news-more">기사 바로가기 →</span>
+      </a>
+
+      <a class="news-card" href="https://www.epj.co.kr/news/articleView.html?idxno=37200" target="_blank" style="border-right:1px solid var(--rule);border-bottom:none;">
+        <div class="news-outlet">에너지경제</div>
+        <div class="news-date">2025.10 · 이준신 교수</div>
+        <div class="news-hl">2025 대한민국 재생에너지 대상 수상</div>
+        <div class="news-sum">제7회 재생에너지의 날 기념식에서 재생에너지 발전 유공자로 선정되어 대한민국 재생에너지 대상을 수상했습니다.</div>
+        <span class="news-more">기사 바로가기 →</span>
+      </a>
+
+      <a class="news-card" href="https://www.dailysmart.co.kr/news/articleView.html?idxno=114209" target="_blank" style="border-bottom:none;">
+        <div class="news-outlet">데일리스마트</div>
+        <div class="news-date">2025.10 · 원상민·유재영 교수팀</div>
+        <div class="news-hl">피부 부착형 초박형 센서 플랫폼 개발</div>
+        <div class="news-sum">말할 때의 미세한 떨림으로 폐 기능을 진단하고 촉각을 원격으로 전달하는 차세대 커뮤니케이션 기술을 구현했습니다.</div>
+        <span class="news-more">기사 바로가기 →</span>
+      </a>
+
+      <a class="news-card" href="https://www.lecturernews.com/news/articleView.html?idxno=188202" target="_blank" style="border-right:1px solid var(--rule);">
+        <div class="news-outlet">한국강사신문</div>
+        <div class="news-date">2025.10 · 이내응·김명길 교수팀</div>
+        <div class="news-hl">압전 성능 3배 이상 높인 나노복합소재 개발</div>
+        <div class="news-sum">황화물 에어로겔을 이용해 기존의 한계를 극복한 고성능 압전 센서 소재를 세계 최초로 개발했습니다.</div>
+        <span class="news-more">기사 바로가기 →</span>
+      </a>
+
+      <a class="news-card" href="https://www.veritas-a.com/news/articleView.html?idxno=587695" target="_blank" style="border-right:1px solid var(--rule);">
+        <div class="news-outlet">베리타스알파</div>
+        <div class="news-date">2025.12 · 변도영 교수팀</div>
+        <div class="news-hl">세계 최고 성능 마이크로 슈퍼커패시터 구현</div>
+        <div class="news-sum">산화 안정성이 뛰어난 맥신 잉크를 개발하여 초소형 전자기기용 고집적 에너지 저장 소자 프린팅 기술을 완성했습니다.</div>
+        <span class="news-more">기사 바로가기 →</span>
+      </a>
+
+      <a class="news-card" href="https://www.skku.edu/skku/campus/skk_comm/news02.do" target="_blank">
+        <div class="news-outlet">성균관대학교</div>
+        <div class="news-date">2026.04 · 학과 소식</div>
+        <div class="news-hl">첨단디스플레이공학과 최신 연구 동향</div>
+        <div class="news-sum">성균관대 공식 홈페이지를 통해 발표된 학과의 주요 연구 성과와 최신 보도자료를 확인하실 수 있습니다.</div>
+        <span class="news-more">기사 바로가기 →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- 08 행사 -->
+<div class="ch" id="events"><div class="ch-inner"><span class="ch-n">08</span><span class="ch-en">Academic Calendar</span><span class="ch-line"></span><span class="ch-kr">학과 주요 행사</span></div></div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-row"><span class="sec-n">— 08</span><span class="sec-t">학과 행사</span><span class="sec-s">1분기 주요 소식</span></div>
+    <hr class="dbl">
+    <div class="news-grid" style="margin-top:32px;">
+
+      <a class="news-card" href="https://www.skku.edu/skku/campus/skk_comm/news.do?mode=view&articleNo=135684" target="_blank">
+        <div class="news-outlet">성대뉴스</div>
+        <div class="news-date">2026.03</div>
+        <div class="news-hl">AI 기반 디스플레이 초가속 연구개발 포럼 성료</div>
+        <div class="news-sum">산업계 수요에 맞춘 실전형 교육과정으로 차세대 디스플레이 분야를 선도할 핵심 인재를 육성합니다.</div>
+        <span class="news-more">내용 보기 →</span>
+      </a>
+
+      <a class="news-card" href="https://ded.skku.edu/ded/notice.do?mode=view&articleNo=215503" target="_blank">
+        <div class="news-outlet">장학 안내</div>
+        <div class="news-date">2026.03 · 마감 4/8</div>
+        <div class="news-hl">2026 후기 新대학원우수장학생 선발</div>
+        <div class="news-sum">우수 인재 유치를 위한 대학원 장학생 선발이 진행 중입니다. (~4/8 마감)</div>
+        <span class="news-more">내용 보기 →</span>
+      </a>
+
+      <a class="news-card" href="https://ded.skku.edu/ded/notice.do?mode=view&articleNo=213719" target="_blank">
+        <div class="news-outlet">입학 안내</div>
+        <div class="news-date">2026.02</div>
+        <div class="news-hl">대학원 후기 진학 설명회 개최</div>
+        <div class="news-sum">산학 장학생 제도 및 연구 분야 안내를 위한 온/오프라인 설명회 소식입니다.</div>
+        <span class="news-more">내용 보기 →</span>
+      </a>
+
+      <a class="news-card" href="https://ded.skku.edu/ded/notice.do?mode=view&articleNo=212872" target="_blank">
+        <div class="news-outlet">모집 공고</div>
+        <div class="news-date">2026.03~04 · 접수 3.24~4.8</div>
+        <div class="news-hl">2026 후기 일반대학원 전형 모집</div>
+        <div class="news-sum">미래 디스플레이를 함께 연구할 신입생을 모집합니다. (원서접수: 3.24~4.8)</div>
+        <span class="news-more">내용 보기 →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- 09 졸업예정자 -->
+<div class="ch" id="graduates"><div class="ch-inner"><span class="ch-n">09</span><span class="ch-en">Graduating Members</span><span class="ch-line"></span><span class="ch-kr">졸업예정자 소개</span></div></div>
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-row"><span class="sec-n">— 09</span><span class="sec-t">졸업예정자</span><span class="sec-s">2026학년도 1학기</span></div>
+    <hr class="dbl">
+    <div class="grad-grid">
+      <div class="grad-card"><div class="grad-type">석사 졸업</div><div class="grad-sem">○학기 수료</div><div class="grad-name">성명 입력</div><div class="grad-lab">연구실명 · 지도교수 ○○○</div><div class="grad-tl">논문 주제</div><div class="grad-thesis">논문 제목을 입력하세요</div><div class="grad-tags"><span class="grad-tag">관심분야1</span><span class="grad-tag">관심분야2</span></div></div>
+      <div class="grad-card"><div class="grad-type">박사 졸업</div><div class="grad-sem">○학기 수료</div><div class="grad-name">성명 입력</div><div class="grad-lab">연구실명 · 지도교수 ○○○</div><div class="grad-tl">논문 주제</div><div class="grad-thesis">논문 제목을 입력하세요</div><div class="grad-tags"><span class="grad-tag">관심분야1</span><span class="grad-tag">관심분야2</span></div></div>
+      <div class="grad-card"><div class="grad-type">석사 졸업</div><div class="grad-sem">○학기 수료</div><div class="grad-name">성명 입력</div><div class="grad-lab">연구실명 · 지도교수 ○○○</div><div class="grad-tl">논문 주제</div><div class="grad-thesis">논문 제목을 입력하세요</div><div class="grad-tags"><span class="grad-tag">관심분야1</span><span class="grad-tag">관심분야2</span></div></div>
+      <div class="grad-card"><div class="grad-type">석박통합 졸업</div><div class="grad-sem">○학기 수료</div><div class="grad-name">성명 입력</div><div class="grad-lab">연구실명 · 지도교수 ○○○</div><div class="grad-tl">논문 주제</div><div class="grad-thesis">논문 제목을 입력하세요</div><div class="grad-tags"><span class="grad-tag">관심분야1</span><span class="grad-tag">관심분야2</span></div></div>
+    </div>
+    <p style="font-family:var(--mono);font-size:.52rem;color:var(--ink4);margin-top:14px;">* 졸업예정자 정보는 본인 동의 하에 수록합니다.</p>
+  </div>
+</section>
+
+<!-- 10 연락처 -->
+<div class="ch" id="contact"><div class="ch-inner"><span class="ch-n">10</span><span class="ch-en">Contact</span><span class="ch-line"></span><span class="ch-kr">행정실 연락처 · 약도</span></div></div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-row"><span class="sec-n">— 10</span><span class="sec-t">Contact</span><span class="sec-s">행정실 연락처 및 오시는 길</span></div>
+    <hr class="dbl">
+    <div class="ct-cols">
+      <div>
+        <div class="ct-block"><div class="ct-lbl">학과 행정실</div><div class="ct-val">성균관대학교 첨단디스플레이공학과<br>제1공학관 23동 23129호</div></div>
+        <div class="ct-block"><div class="ct-lbl">전화</div><div class="ct-val">031-290-7161 / 7163</div></div>
+        <div class="ct-block"><div class="ct-lbl">대학원팀</div><div class="ct-val">02-760-1725</div></div>
+        <div class="ct-block"><div class="ct-lbl">이메일</div><div class="ct-val"><a href="mailto:displays@skku.edu">displays@skku.edu</a></div></div>
+        <div class="ct-block"><div class="ct-lbl">주소</div><div class="ct-val">(16419) 경기도 수원시 장안구<br>서부로 2066 성균관대학교 자연과학캠퍼스</div></div>
+        <div class="ct-block"><d
